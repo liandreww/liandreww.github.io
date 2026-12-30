@@ -196,7 +196,7 @@
   const seen = new IntersectionObserver(list => {
     for (const e of list) if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
   }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.card, .job, .others > div, tbody tr, .skills > div, .facts > div, .case > div, .onscreen > div, .hello a').forEach(e => {
+  document.querySelectorAll('.spot, .moments li, .card, .job, .others > div, tbody tr, .skills > div, .facts > div, .case > div, .onscreen > div, .hello a').forEach(e => {
     e.style.setProperty('--d', `${([...e.parentElement.children].indexOf(e) % 3) * 80}ms`);
     e.classList.add('reveal');
     seen.observe(e);

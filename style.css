@@ -190,6 +190,25 @@ figcaption { font-size: 14.5px; margin-top: 10px; } .scroll { overflow-x: auto; 
 .step strong { display: block; color: #fff; font-size: clamp(19px, 3.8vw, 44px); font-weight: 800; letter-spacing: -.045em; line-height: 1.1; }
 .step span { font-size: clamp(13px, 1.4vw, 16px); }
 
+/* Top 10 spotlight and competition photos */
+.spot { display: grid; grid-template-columns: 1fr 1.12fr; gap: 40px; align-items: center; background: var(--night); color: #c9dbf3; border-radius: 24px; padding: clamp(26px, 4.4vw, 60px); margin-bottom: 44px; overflow: hidden; }
+.spot .big { font-size: clamp(64px, 10vw, 138px); font-weight: 800; letter-spacing: -.06em; line-height: .95; color: #fff; white-space: nowrap; }
+.spot .big b { display: inline-block; color: #96b8e8; }
+.spot h3 { color: #fff; font-size: clamp(22px, 2.4vw, 31px); letter-spacing: -.03em; margin: 18px 0 12px; }
+.spot .when { margin-top: 14px; font-weight: 600; color: #96b8e8; }
+.prints { position: relative; aspect-ratio: 1.22; }
+.prints img { position: absolute; border: 7px solid #fff; border-radius: 6px; box-shadow: 0 16px 34px #0008; object-fit: cover; transition: transform .5s var(--out); }
+.prints img:nth-child(1) { width: 76%; aspect-ratio: 2.04; left: 0; top: 2%; --r: -4deg; }
+.prints img:nth-child(2) { width: 50%; aspect-ratio: 1.38; right: 0; top: 31%; --r: 6deg; }
+.prints img:nth-child(3) { width: 62%; aspect-ratio: 1.45; left: 4%; bottom: 0; --r: 2deg; }
+.prints img { transform: rotate(var(--r)); } .prints img:hover { transform: rotate(0) scale(1.09); z-index: 2; }
+.moments { list-style: none; max-width: none; margin: 44px 0 0; padding: 14px 0 10px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.moments li { margin: 0; --r: -2.5deg; } .moments li:nth-child(even) { --r: 2.2deg; margin-top: 16px; }
+.moments figure { margin: 0; background: #fff; padding: 8px 8px 12px; border-radius: 6px; box-shadow: 0 8px 20px #14305a26; transform: rotate(var(--r)); transition: transform .4s var(--out), box-shadow .4s; }
+.moments figure:hover { transform: scale(1.12); box-shadow: 0 18px 36px #14305a40; position: relative; z-index: 2; }
+.moments img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; }
+.moments figcaption { color: var(--ink); font-size: 13.5px; font-weight: 600; text-align: center; }
+
 /* Slide deck */
 .deck ul { display: flex; gap: 14px; margin: 0; padding: 0; max-width: none; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; border-radius: 14px; }
 .deck ul::-webkit-scrollbar { display: none; }
@@ -205,6 +224,7 @@ html:not(.js) .deck-bar { display: none; }
   .hero { gap: 34px; } .device { justify-self: center; }
   .card, .card:nth-child(-n+2) { grid-column: span 3; } .card:first-child { grid-column: 1 / -1; }
   .facts, .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spot { grid-template-columns: minmax(0, 1fr); } .moments { grid-template-columns: repeat(3, 1fr); }
   .about figure { max-width: 340px; } .ch { min-height: 0; }
 }
 @media (max-width: 620px) {
@@ -213,6 +233,7 @@ html:not(.js) .deck-bar { display: none; }
   .others, .job { grid-template-columns: minmax(0, 1fr); }
   .note { position: static; margin: 6cqw 0 0 3cqw; } .note svg { display: none; } .views { margin: 6px 3cqw 0; min-height: 6.6em; }
   .shell { margin-inline: 1cqw; } #shuffle { max-width: none; min-width: 0; font-size: 13px; }
+  .spot { margin-inline: -8px; } .prints img { border-width: 5px; } .moments { grid-template-columns: repeat(2, 1fr); }
   .hello .arrow { display: none; } th, td { padding-right: 10px; font-size: 15px; }
 }
 
@@ -224,11 +245,16 @@ html:not(.js) .deck-bar { display: none; }
 @keyframes grow { from { transform: scaleX(0); } }
 @keyframes tune { 0% { opacity: 0; transform: scaleY(.02) scaleX(1.1); filter: brightness(3); } 60% { opacity: 1; transform: scaleY(1.04); } }
 @keyframes climb { from { transform: translateY(100%); } }
+@keyframes deal { from { opacity: 0; transform: translate(60px, 90px) rotate(24deg); } }
+@keyframes stamp { from { opacity: 0; transform: scale(2.6) rotate(-14deg); } }
 @keyframes blink { 50% { opacity: .25; } }
 @keyframes hover { 50% { transform: translateY(-7px); } }
 @keyframes land { 0% { opacity: 0; transform: translateY(-170px) rotate(-16deg); } 55% { opacity: 1; transform: translateY(0) scale(1.1, .86); } 75% { transform: translateY(-16px) scale(.97, 1.04); } }
 @media (prefers-reduced-motion: no-preference) {
   .js .podium:not(.in) li > * { opacity: 0; }
+  .js .spot:not(.in) :is(.big b, img) { opacity: 0; }
+  .spot.in .big b { animation: stamp .55s cubic-bezier(.3, 1.4, .5, 1) backwards .25s; }
+  .spot.in img { animation: deal .8s var(--out) backwards .4s; } .spot.in img:nth-child(2) { animation-delay: .58s; } .spot.in img:nth-child(3) { animation-delay: .76s; }
   .podium.in li { --w: calc(var(--s) * .32s); }
   .podium.in .step { animation: climb .85s var(--out) backwards var(--w); }
   .podium.in button { animation: land .8s ease-out backwards calc(var(--w) + .5s); }
