@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KODMOD AI | Gabriel Edbert</title>
+<meta name="description" content="A voice-first AI tutor for visually impaired students. It explains lessons, asks questions, and adapts to each answer.">
+<meta property="og:title" content="KODMOD AI | Gabriel Edbert">
+<meta property="og:description" content="A voice-first AI tutor for visually impaired students. It explains lessons, asks questions, and adapts to each answer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b67c7'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../main.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="name" href="../index.html">Gabriel Edbert</a>
+<nav aria-label="Main">
+<a href="../index.html#projects">Projects</a>
+<a href="../index.html#experience">Experience</a>
+<a href="../index.html#awards">Awards</a>
+<a href="#contact">Contact</a>
+</nav>
+</div></header>
+<main>
+
+<div class="head"><div class="wrap"><a class="back" href="../index.html#projects">All projects</a>
+<h1 style="view-transition-name:kodmod">KODMOD AI</h1><p class="lead" style="margin-top:0">A voice-first AI tutor for visually impaired students. It explains lessons, asks questions, and adapts to each answer.</p><p class="meta" style="margin-top:16px">Grand Finalist, Hackastone AI Agent</p></div></div>
+<section><div class="wrap"><div class="case">
+<div><h2>The problem</h2><p>Screen readers read text in a straight line, so diagrams, tables, and step-by-step logic are hard to follow. Making material accessible is only the start: students also need to practice and get feedback.</p></div>
+<div><h2>My role</h2><p>I led the team as project manager and worked as its AI agent engineer.</p></div>
+<div><h2>Project deck</h2><div class="deck"><ul tabindex="0" aria-label="KODMOD slides"><li><img src="../img/kodmod/01.webp" width="1435" height="805" alt="KODMOD AI, agentic AI learning assistant for visually impaired students" draggable="false"></li><li><img src="../img/kodmod/02.webp" width="1435" height="805" alt="The problem worldwide: vision impairment, costly hardware, and screen-reader friction" draggable="false"></li><li><img src="../img/kodmod/03.webp" width="1435" height="805" alt="The problem in Indonesia: inclusive schools and special schools lack one-on-one learning support" draggable="false" loading=lazy></li><li><img src="../img/kodmod/04.webp" width="1435" height="805" alt="The gap: content is becoming accessible, but learning is not yet adaptive" draggable="false" loading=lazy></li><li><img src="../img/kodmod/05.webp" width="1435" height="805" alt="The solution: audio-first learning, practice, feedback, adaptive learning, and analytics" draggable="false" loading=lazy></li><li><img src="../img/kodmod/06.webp" width="1435" height="805" alt="The learning journey: learn, ask, practice, adapt" draggable="false" loading=lazy></li><li><img src="../img/kodmod/07.webp" width="1435" height="805" alt="System architecture: Next.js, FastAPI, LangGraph, and data services" draggable="false" loading=lazy></li><li><img src="../img/kodmod/08.webp" width="1435" height="805" alt="Agent flows for tutoring, assessment, and analytics" draggable="false" loading=lazy></li><li><img src="../img/kodmod/09.webp" width="1435" height="805" alt="Quiz flow: a new quiz, then scoring, retry, or progress update" draggable="false" loading=lazy></li><li><img src="../img/kodmod/12.webp" width="1435" height="805" alt="Comparison with Be My Eyes, OrCam, and Equatio" draggable="false" loading=lazy></li><li><img src="../img/kodmod/13.webp" width="1435" height="805" alt="Roadmap in three phases" draggable="false" loading=lazy></li><li><img src="../img/kodmod/14.webp" width="1435" height="805" alt="KODMOD AI: beyond access, beyond sight" draggable="false" loading=lazy></li></ul><div class="deck-bar"><button type="button" data-go="-1">Previous</button><span aria-live="polite"></span><button type="button" data-go="1">Next</button></div></div></div>
+<div><h2>What students can do</h2>
+<ul><li><strong>Learn</strong> by listening to material their teacher uploads.</li><li><strong>Ask</strong> an AI tutor to explain anything in the material.</li><li><strong>Practice</strong> with quizzes matched to their level.</li><li><strong>Adapt</strong> their study plan based on their progress.</li></ul></div>
+<div><h2>How it works</h2><p>Students speak or type in a Next.js web app. FastAPI passes each turn to a LangGraph runtime, which routes it to tutoring, assessment, or analytics.</p>
+<figure class="framed"><img src="../img/kodmod-architecture.webp" alt="Architecture: users, Next.js and FastAPI, LangGraph runtime, and data services"><figcaption>System architecture, from the project deck.</figcaption></figure>
+<p style="margin-top:26px">During a quiz, a score of 0.6 or higher updates the student's learner model and moves on. Below that, the tutor explains the idea again and the student retries, up to two tries. Every reply is cleaned up for speech before it is read aloud.</p>
+<figure class="framed"><img src="../img/kodmod-flow.webp" alt="Agent flow: an intent router sends each turn to tutoring, assessment or analytics, then to speech output" loading="lazy"><figcaption>How each student turn moves through the agents.</figcaption></figure></div>
+<div><h2>User testing</h2><p>We tested KODMOD with visually impaired students and stakeholders. They found the audio clear and the navigation understandable, and early feedback suggests it could work for regular study.</p></div>
+<div><h2>Recognition</h2><p>KODMOD was a Grand Finalist at Hackastone AI Agent. The Grand Final was held in Amsterdam in October 2026.</p></div>
+<div><h2>Built with</h2><p>LangGraph, FastAPI, Next.js, PostgreSQL, Qdrant, Redis, OpenAI models</p><a class="more" href="https://github.com/BPKB-Team/kodmod-ai">View the code on GitHub</a></div>
+<div><a class="more" href="bank-marketing-response.html">Next project: Bank Marketing Response</a></div></div></div></section>
+</main>
+<section class="contact" id="contact"><div class="wrap">
+<h2>Get in touch</h2>
+<p>I'm interested in data science, data analytics, and AI engineering roles.</p>
+<div class="actions">
+<a class="btn" href="mailto:edbertliandrew@gmail.com">Email me</a>
+<a href="https://www.linkedin.com/in/gabriel-edbert-liandrew">LinkedIn</a>
+<a href="https://github.com/liandreww">GitHub</a>
+</div>
+</div></section>
+<footer><div class="wrap">Gabriel Edbert Liandrew, 2026</div></footer>
+</body>
+</html>

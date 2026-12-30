@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consumer Risk Mapping | Gabriel Edbert</title>
+<meta name="description" content="Groups millions of product reviews by meaning, then ranks the groups so the riskiest issues are read first.">
+<meta property="og:title" content="Consumer Risk Mapping | Gabriel Edbert">
+<meta property="og:description" content="Groups millions of product reviews by meaning, then ranks the groups so the riskiest issues are read first.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b67c7'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../main.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="name" href="../index.html">Gabriel Edbert</a>
+<nav aria-label="Main">
+<a href="../index.html#projects">Projects</a>
+<a href="../index.html#experience">Experience</a>
+<a href="../index.html#awards">Awards</a>
+<a href="#contact">Contact</a>
+</nav>
+</div></header>
+<main>
+
+<div class="head"><div class="wrap"><a class="back" href="../index.html#projects">All projects</a>
+<h1 style="view-transition-name:consumer-risk-mapping">Consumer Risk Mapping</h1><p class="lead" style="margin-top:0">Groups millions of product reviews by meaning, then ranks the groups so the riskiest issues are read first.</p><p class="meta" style="margin-top:16px">1st place, FESMARO 2026</p></div></div>
+<section><div class="wrap"><div class="case">
+<div><h2>The problem</h2><p>Nobody can read millions of product reviews, so serious issues get buried under ordinary complaints. We wanted a map of what customers talk about, with the riskiest topics at the top.</p></div>
+<div><h2>My role</h2><p>I was the project manager. I also handled the data transformation, the modeling, and the final analysis.</p></div>
+<div><h2>How it works</h2>
+<ul><li>ModernBERT labels each review as positive or negative.</li>
+<li>MiniLM turns each review into an embedding, and UMAP reduces it to five dimensions.</li>
+<li>HDBSCAN groups reviews that sit close together, and c-TF-IDF names each group with keywords.</li>
+<li>Each group gets a risk score based on its share of negative reviews and its density.</li></ul>
+<figure class="framed"><img src="../img/risk-map.webp" alt="Scatter map of review clusters with keyword labels such as games, books, batteries and albums"><figcaption>Reviews placed by meaning. Each label is a cluster with its top keywords.</figcaption></figure></div>
+<div><h2>Results</h2><p>We fine-tuned five models on 25,000 reviews and tested them on 500,000 held-out reviews. ModernBERT was the most accurate.</p>
+<figure class="scroll"><table><thead><tr><th>Model</th><th class="num">Accuracy</th></tr></thead><tbody>
+<tr><th>ModernBERT</th><td class="num">95.61%</td></tr><tr><th>RoBERTa</th><td class="num">95.29%</td></tr><tr><th>BERT</th><td class="num">93.89%</td></tr><tr><th>DistilBERT</th><td class="num">93.03%</td></tr><tr><th>MiniLM</th><td class="num">92.18%</td></tr></tbody></table></figure>
+<p style="margin-top:22px">Small, dense clusters can be an early sign of a new problem. One example is a group of 320 reviews about HDMI cables and signal, 73% of them negative.</p>
+<figure class="framed"><img src="../img/emerging-issues.webp" alt="Charts of cluster density against size, and the densest small clusters" loading="lazy"><figcaption>Cluster density against size, and the densest small clusters.</figcaption></figure></div>
+<div><h2>Limitation</h2><p>HDBSCAN left 56.9% of reviews unassigned as noise, so the risk ranking describes the remaining 43.1%.</p></div>
+<div><h2>Built with</h2><p>Python, Hugging Face Transformers, UMAP, HDBSCAN, RAPIDS cuML</p><a class="more" href="https://github.com/liandreww/Fesmaro-2026-Big-Data-Competition">View the code on GitHub</a></div>
+<div><a class="more" href="kodmod.html">Next project: KODMOD AI</a></div></div></div></section>
+</main>
+<section class="contact" id="contact"><div class="wrap">
+<h2>Get in touch</h2>
+<p>I'm interested in data science, data analytics, and AI engineering roles.</p>
+<div class="actions">
+<a class="btn" href="mailto:edbertliandrew@gmail.com">Email me</a>
+<a href="https://www.linkedin.com/in/gabriel-edbert-liandrew">LinkedIn</a>
+<a href="https://github.com/liandreww">GitHub</a>
+</div>
+</div></section>
+<footer><div class="wrap">Gabriel Edbert Liandrew, 2026</div></footer>
+</body>
+</html>
