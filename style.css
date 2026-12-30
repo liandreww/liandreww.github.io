@@ -212,6 +212,7 @@ figcaption { font-size: 14.5px; margin-top: 10px; } .scroll { overflow-x: auto; 
 .moments figure { margin: 0; background: #fff; padding: 8px 8px 12px; border-radius: 6px; box-shadow: 0 8px 20px #14305a26; transform: rotate(var(--r)); transition: transform .4s var(--out), box-shadow .4s; }
 .moments figure:hover { transform: scale(1.12); box-shadow: 0 18px 36px #14305a40; position: relative; z-index: 2; }
 .moments img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; }
+.moments.field { grid-template-columns: repeat(3, 1fr); gap: 22px; } .field img { aspect-ratio: 4 / 3; } .moments.field figure:hover { transform: scale(1.05); }
 .moments figcaption { color: var(--ink); font-size: 13.5px; font-weight: 600; text-align: center; }
 
 /* Slide deck */
@@ -238,7 +239,7 @@ html:not(.js) .deck-bar { display: none; }
   .others, .job { grid-template-columns: minmax(0, 1fr); }
   .note { position: static; margin: 6cqw 0 0 3cqw; } .note svg { display: none; } .views { margin: 6px 3cqw 0; min-height: 6.6em; }
   .shell { margin-inline: 1cqw; } #shuffle { max-width: none; min-width: 0; font-size: 13px; }
-  .spot { margin-inline: -8px; } .prints img { border-width: 5px; } .moments { grid-template-columns: repeat(2, 1fr); }
+  .spot { margin-inline: -8px; } .prints img { border-width: 5px; } .moments, .moments.field { grid-template-columns: repeat(2, 1fr); } .moments.field { gap: 14px; }
   .hello .arrow { display: none; } th, td { padding-right: 10px; font-size: 15px; }
 }
 
