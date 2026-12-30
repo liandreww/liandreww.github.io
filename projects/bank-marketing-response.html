@@ -7,29 +7,29 @@
 <meta name="description" content="Predicts which customers will say yes to a bank's offer, then tests whether the explanations and the accuracy hold up.">
 <meta property="og:title" content="Bank Marketing Response | Gabriel Edbert">
 <meta property="og:description" content="Predicts which customers will say yes to a bank's offer, then tests whether the explanations and the accuracy hold up.">
+<meta property="og:image" content="https://liandreww.github.io/img/og.png">
+<meta property="og:url" content="https://liandreww.github.io/projects/bank-marketing-response.html">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b67c7'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3EG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../style.css">
 <script>document.documentElement.classList.add("js")</script>
 <script src="../main.js" defer></script>
 </head>
 <body>
-<header class="top"><div class="wrap">
-<a class="name" href="../index.html">Gabriel Edbert</a>
-<nav aria-label="Main">
-<a href="../index.html#projects">Projects</a>
-<a href="../index.html#experience">Experience</a>
-<a href="../index.html#awards">Awards</a>
-<a href="#contact">Contact</a>
-</nav>
-</div></header>
-<main>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+<a class="logo" href="../index.html">gabriel<i>.</i></a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../work.html" aria-current=page>Work</a><a href="../about.html">About</a><a href="#contact">Contact</a></nav>
+<span class="clock">Bandung, ID <time></time></span>
+</header>
+<main id="main">
 
-<div class="head"><div class="wrap"><a class="back" href="../index.html#projects">All projects</a>
-<h1 style="view-transition-name:bank-marketing-response">Bank Marketing Response</h1><p class="lead" style="margin-top:0">Predicts which customers will say yes to a bank's offer, then tests whether the explanations and the accuracy hold up.</p><p class="meta" style="margin-top:16px">Author and presenter, ICDSG 2026</p></div></div>
-<section><div class="wrap"><div class="case">
+<section class="wrap title"><a class="more" href="../work.html">All projects</a><h1>Bank Marketing Response<i>.</i></h1><p class="lead">Predicts which customers will say yes to a bank's offer, then tests whether the explanations and the accuracy hold up.</p><p class="meta">Author and presenter, ICDSG 2026</p></section>
+<div class="wrap"><div class="cover wide" style="view-transition-name:bank-marketing-response"><svg class="art" viewBox="0 0 640 420" role="img" aria-label="Illustration: a blue bank card in front of a bar chart" preserveAspectRatio="xMidYMid meet"><rect x="-1000" width="2640" height="420" fill="#c5daf6"/><g transform="translate(82 34) rotate(-6 200 120)"><rect width="400" height="246" rx="22" fill="#fff"/><rect x="32" y="86" width="30" height="26" rx="4" fill="#96b8e8"/><rect x="81" y="78" width="30" height="34" rx="4" fill="#96b8e8"/><rect x="130" y="81" width="30" height="31" rx="4" fill="#96b8e8"/><rect x="179" y="64" width="30" height="48" rx="4" fill="#548ad6"/><rect x="228" y="54" width="30" height="58" rx="4" fill="#548ad6"/><rect x="277" y="42" width="30" height="70" rx="4" fill="#2b67c7"/><rect x="326" y="30" width="30" height="82" rx="4" fill="#2b67c7"/></g><g class="move"><g transform="translate(160 138) rotate(6 205 126) scale(.96)"><rect x="6" y="14" width="410" height="252" rx="22" fill="#14305a" opacity=".25"/><rect width="410" height="252" rx="22" fill="#2b67c7"/><path d="M410 60v170a22 22 0 0 1-22 22H170C260 230 370 160 410 60Z" fill="#14305a" opacity=".22"/><rect x="32" y="82" width="62" height="46" rx="8" fill="#dbe9fb"/><path d="M32 98h20M32 112h20M74 98h20M74 112h20M52 82v46M74 82v46" stroke="#548ad6" stroke-width="2.5" fill="none"/><text x="32" y="52" font-size="21" font-weight="700" fill="#fff" >ICDSG 2026</text><text x="32" y="178" font-size="33" font-weight="800" fill="#fff" letter-spacing=-.8>Bank Marketing</text><text x="32" y="215" font-size="33" font-weight="800" fill="#fff" letter-spacing=-.8>Response</text></g></g></svg></div></div>
+<section class="wrap"><div class="case">
 <div><h2>The paper</h2><p><strong>Robust Bank Marketing Response Prediction through Explainable AI and Feature Sensitivity Analysis</strong></p>
 <p>I presented it at the 2nd International Conference on Data Science and Geoinformatics (ICDSG), held on 25 to 27 November 2026. Co-authors: Yasi Dani, I Wayan Palton Anuwiksa, and Budi Juarto.</p></div>
 <div><h2>The problem</h2><p>Banks call thousands of customers, but only 11.7% in our data subscribed. A model that always answers "no" would be 88.3% accurate and completely useless. We also wanted to know whether different explanation methods agree about the same model.</p></div>
@@ -43,19 +43,13 @@
 <li>Moving the threshold from 0.5 to 0.241 raised recall from about 49% to 79%, while flagging only 17% of customers.</li>
 <li>Every method ranked call duration first. About 23% of the variation in the model's output came from features interacting.</li></ul></div>
 <div><h2>Limitation</h2><p>The model is stable on random splits but weaker on later campaigns. Call duration is also only known after a call ends, and without it the score drops further. A bank would need to recalibrate the model regularly.</p>
-<figure class="framed"><svg viewBox="0 0 640 400" role="img" aria-label="CatBoost AUC: 0.938 on random splits, 0.804 on later campaigns, 0.707 on later campaigns without call duration"><rect width="640" height="400" fill="#fff"/><text x="40" y="50" font-size="22" font-weight="700" fill="#14305a">Model AUC by test</text><text x="40" y="98" font-size="19" fill="#40587c">Random splits</text><rect class="bar" x="40" y="110" width="450" height="34" rx="5" fill="#2b67c7"/><text x="502" y="134" font-size="21" font-weight="700" fill="#14305a">0.938</text><text x="40" y="194" font-size="19" fill="#40587c">Later campaigns</text><rect class="bar" x="40" y="206" width="386" height="34" rx="5" fill="#548ad6"/><text x="438" y="230" font-size="21" font-weight="700" fill="#14305a">0.804</text><text x="40" y="290" font-size="19" fill="#40587c">Later campaigns, without call duration</text><rect class="bar" x="40" y="302" width="339" height="34" rx="5" fill="#96b8e8"/><text x="391" y="326" font-size="21" font-weight="700" fill="#14305a">0.707</text></svg><figcaption>AUC is 1.0 for a perfect ranking and 0.5 for a random guess.</figcaption></figure>
-<p style="margin-top:22px">The data comes from one bank between 2008 and 2010, so the findings may not carry over to other banks.</p></div>
-<div><a class="more" href="food-price-forecasting.html">Next project: Food Price Forecasting</a></div></div></div></section>
+<figure class="framed"><svg viewBox="0 0 640 400" role="img" aria-label="CatBoost AUC: 0.938 on random splits, 0.804 on later campaigns, 0.707 on later campaigns without call duration"><rect width="640" height="400" fill="#fff"/><text x="40" y="50" font-size="22" font-weight="700" fill="#14305a">Model AUC by test</text><text x="40" y="98" font-size="19" fill="#40587c">Random splits</text><rect class="grow" x="40" y="110" width="450" height="34" rx="5" fill="#2b67c7"/><text x="502" y="134" font-size="21" font-weight="700" fill="#14305a">0.938</text><text x="40" y="194" font-size="19" fill="#40587c">Later campaigns</text><rect class="grow" x="40" y="206" width="386" height="34" rx="5" fill="#548ad6"/><text x="438" y="230" font-size="21" font-weight="700" fill="#14305a">0.804</text><text x="40" y="290" font-size="19" fill="#40587c">Later campaigns, without call duration</text><rect class="grow" x="40" y="302" width="339" height="34" rx="5" fill="#96b8e8"/><text x="391" y="326" font-size="21" font-weight="700" fill="#14305a">0.707</text></svg><figcaption>AUC is 1.0 for a perfect ranking and 0.5 for a random guess.</figcaption></figure>
+<p style="margin-top:22px">The data comes from one bank between 2008 and 2010, so the findings may not carry over to other banks.</p></div></div></section>
+<section class="wrap flush"><a class="next" href="food-price-forecasting.html"><span class="meta">Next project</span><strong>Food Price Forecasting<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></strong></a></section>
 </main>
-<section class="contact" id="contact"><div class="wrap">
-<h2>Get in touch</h2>
-<p>I'm interested in data science, data analytics, and AI engineering roles.</p>
-<div class="actions">
-<a class="btn" href="mailto:edbertliandrew@gmail.com">Email me</a>
-<a href="https://www.linkedin.com/in/gabriel-edbert-liandrew">LinkedIn</a>
-<a href="https://github.com/liandreww">GitHub</a>
-</div>
-</div></section>
-<footer><div class="wrap">Gabriel Edbert Liandrew, 2026</div></footer>
+<section class="hello" id="contact"><a class="wrap" href="mailto:edbertliandrew@gmail.com"><svg class="plane" viewBox="0 0 200 170" aria-hidden="true"><path d="M8 150c38 14 62-10 48-30s-38 2-18 18 52 4 66-26" fill="none" stroke="#96b8e8" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round"/>
+<g class="fly"><path d="M192 14 74 74l34 18Z" fill="#dbe9fb"/><path d="M192 14 108 92l-4 40Z" fill="#14305a"/><path d="M192 14 104 132l24-28Z" fill="#548ad6"/><path d="M192 14 120 98l44 24Z" fill="#2b67c7"/></g></svg><span>Say hello<i>.</i></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></section>
+<footer class="wrap"><span>Gabriel Edbert Liandrew, 2026</span>
+<nav aria-label="Links"><a href="https://github.com/liandreww">GitHub</a><a href="https://www.linkedin.com/in/gabriel-edbert-liandrew">LinkedIn</a><a href="mailto:edbertliandrew@gmail.com">Email</a><a class="up" href="#main" aria-label="Back to top"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></nav></footer>
 </body>
 </html>
