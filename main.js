@@ -154,6 +154,44 @@
     pick(0);
   }
 
+  // --- Podium: tangga naik, piala mendarat, lalu konfeti ---
+  const podium = document.querySelector('.podium');
+  if (podium) {
+    const cv = podium.querySelector('canvas'), g = cv.getContext('2d');
+    const paint = ['#2b67c7', '#14305a', '#96b8e8', '#548ad6', '#fff'];
+    let bits = [], run = 0;
+    const fall = () => {
+      const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+      if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+      g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
+      for (const b of bits) {
+        b.vy += .16; b.vx *= .985; b.x += b.vx; b.y += b.vy; b.a += b.s;
+        g.save(); g.translate(b.x, b.y); g.rotate(b.a); g.scale(1, Math.cos(b.a * 1.7));
+        g.fillStyle = b.c; g.fillRect(-b.w / 2, -b.w / 3, b.w, b.w * .6); g.restore();
+      }
+      bits = bits.filter(b => b.y < h + 20);
+      run = bits.length ? requestAnimationFrame(fall) : 0;
+    };
+    const cheer = (el, n) => {
+      if (calm) return;
+      const a = podium.getBoundingClientRect(), r = el.getBoundingClientRect();
+      for (let i = 0; i < n; i++) bits.push({
+        x: r.left - a.left + r.width / 2, y: r.top - a.top + r.height * .4,
+        vx: (Math.random() - .5) * 13, vy: -Math.random() * 7 - 1.5, a: Math.random() * 6, s: (Math.random() - .5) * .3,
+        w: 7 + Math.random() * 6, c: paint[i % paint.length],
+      });
+      if (!run) run = requestAnimationFrame(fall);
+    };
+    const prizes = [...podium.querySelectorAll('button')];
+    prizes.forEach(b => b.addEventListener('click', () => cheer(b, 45)));
+    const start = new IntersectionObserver(e => {
+      if (!e[e.length - 1].isIntersecting) return;
+      start.disconnect(); podium.classList.add('in');
+      prizes.forEach((b, i) => setTimeout(() => cheer(b, i ? 22 : 80), 950 + (2 - i) * 320));
+    }, { threshold: .35 });
+    start.observe(podium);
+  }
+
   // --- Elemen muncul saat masuk layar ---
   const seen = new IntersectionObserver(list => {
     for (const e of list) if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
