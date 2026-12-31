@@ -203,6 +203,19 @@
   });
 
   // --- Garis waktu pengalaman tergambar mengikuti scroll ---
+  // Contact: copy the email, and let the photo wall follow the pointer
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Press Ctrl+C'; getSelection().selectAllChildren(b.parentElement.querySelector('strong')); }
+    setTimeout(() => { b.textContent = 'Copy'; }, 2500);
+  }));
+  const wall = document.querySelector('.wall');
+  if (wall && !calm) wall.addEventListener('pointermove', e => {
+    const r = wall.getBoundingClientRect();
+    wall.style.setProperty('--x', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+    wall.style.setProperty('--y', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+  });
+
   const jobs = document.querySelector('.jobs');
   if (jobs) {
     const grow = () => {
